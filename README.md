@@ -146,8 +146,8 @@ node -v   # v24.x
 ### 4. Run the installer
 
 ```bash
-git clone https://github.com/zaneinthebay/inkday-mirror ~/inkday-mirror
-cd ~/inkday-mirror
+git clone https://github.com/zaneinthebay/habibi-smartmirror ~/habibi-smartmirror
+cd ~/habibi-smartmirror
 ./install.sh
 ```
 
@@ -166,11 +166,11 @@ The same steps by hand:
 ```bash
 cd ~ && git clone --depth 1 --branch v2.38.0 https://github.com/MagicMirrorOrg/MagicMirror
 cd MagicMirror && npm run install-mm
-cp -R ~/inkday-mirror/modules/MMM-InkDay ~/inkday-mirror/modules/MMM-QuoteOfTheDay modules/
-cp ~/inkday-mirror/config/config.example.js config/config.js
-cp ~/inkday-mirror/config/calendars.example.js config/calendars.js && chmod 600 config/calendars.js
-install -m 755 ~/inkday-mirror/system/start-mirror.sh ~/MagicMirror/start-mirror.sh
-mkdir -p ~/.config/kanshi && cp ~/inkday-mirror/system/kanshi-config ~/.config/kanshi/config
+cp -R ~/habibi-smartmirror/modules/MMM-InkDay ~/habibi-smartmirror/modules/MMM-QuoteOfTheDay modules/
+cp ~/habibi-smartmirror/config/config.example.js config/config.js
+cp ~/habibi-smartmirror/config/calendars.example.js config/calendars.js && chmod 600 config/calendars.js
+install -m 755 ~/habibi-smartmirror/system/start-mirror.sh ~/MagicMirror/start-mirror.sh
+mkdir -p ~/.config/kanshi && cp ~/habibi-smartmirror/system/kanshi-config ~/.config/kanshi/config
 # then merge system/labwc-autostart into ~/.config/labwc/autostart
 sudo raspi-config nonint do_blanking 1
 ```
