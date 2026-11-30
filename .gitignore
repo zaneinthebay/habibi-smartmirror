@@ -1,0 +1,14 @@
+# private config
+config/config.js
+config/calendars.js
+config/spotify.json
+config/spotify.json.tmp
+spotify.json
+spotify.json.tmp
+config/custom.css
+# backups and logs
+*.bak*
+mirror.log
+*.log
+node_modules/
+.DS_Store

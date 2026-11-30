@@ -1,0 +1,4 @@
+{
+  "client_id": "YOUR_SPOTIFY_APP_CLIENT_ID",
+  "refresh_token": "YOUR_PKCE_REFRESH_TOKEN"
+}

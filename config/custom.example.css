@@ -1,0 +1,19 @@
+/* Optional. Only matters if you use stock MagicMirror modules in the normal regions
+ * (for example MMM-QuoteOfTheDay in upper_third). MMM-InkDay is full-screen and ignores it.
+ * Copy to config/custom.css to use it. Sizes assume a 1080x1920 portrait screen. */
+.region.top.left, .region.top.right { width: 36%; }
+.region.top.right { text-align: left; }
+.region.top.center { width: 22%; text-align: center; }
+.region.top.left .module, .region.top.right .module { max-height: 560px; overflow: hidden; }
+.region.top.center .module { margin-bottom: 28px; }
+.region.top .module-header { font-size: 18px; }
+.calendar .small, .calendar td { font-size: 20px; line-height: 1.35; }
+
+.region.upper.third { top: 640px; transform: none; }
+.region.upper.third .module { width: 80%; margin: 0 auto; }
+.region.upper.third .module-header { font-size: 18px; }
+.region.upper.third table { width: 70% !important; margin: 0 auto; }
+.region.upper.third table, .region.upper.third td, .region.upper.third .small { font-size: 30px !important; line-height: 1.5; }
+
+.region.middle.center { top: 1180px; transform: none; }
+.region.upper.third .weather table { width: auto !important; margin-left: auto !important; margin-right: auto !important; }

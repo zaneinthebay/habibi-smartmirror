@@ -1,0 +1,6 @@
+# ~/.config/kanshi/config
+# Rotate the panel to portrait. Use transform 270 instead if the picture is upside down.
+# Check the output name with: wlr-randr
+profile mirror {
+  output HDMI-A-1 mode 1920x1080@60 transform 90
+}

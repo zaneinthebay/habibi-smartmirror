@@ -1,0 +1,8 @@
+# ~/.config/labwc/autostart
+# A user autostart file REPLACES the system one (/etc/xdg/labwc/autostart), so keep the
+# desktop lines below and add the last two. install.sh appends them if they are missing.
+/usr/bin/lwrespawn /usr/bin/pcmanfm-pi &
+/usr/bin/lwrespawn /usr/bin/wf-panel-pi &
+/usr/bin/kanshi &
+/usr/bin/lxsession-xdg-autostart
+/usr/bin/lwrespawn /home/pi/MagicMirror/start-mirror.sh &

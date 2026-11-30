@@ -1,0 +1,125 @@
+/* MMM-InkDay: full-screen 1080x1920 portrait layout, white ink on black */
+.inkday { position: fixed; inset: 0; width: 1080px; height: 1920px; padding: 56px 80px 70px; box-sizing: border-box; background: #000; color: #fff; font-family: Inter, sans-serif; text-align: left; overflow: hidden; z-index: 10; display: flex; flex-direction: column; }
+.inkday * { box-sizing: border-box; }
+.inkday .serif { font-family: "Instrument Serif", serif; font-weight: 400; }
+.inkday .lbl { font-family: Inter; font-size: 22px; letter-spacing: .3em; color: #8d8d8d; font-weight: 500; text-transform: uppercase; line-height: 1.2; }
+
+.inkday .date { text-align: center; }
+.inkday .date .md { font-size: 120px; line-height: 1; margin-top: 8px; color: #fff; }
+.inkday .clocks { display: grid; grid-template-columns: 1fr 1fr; margin-top: 30px; border-top: 1px solid #444; border-bottom: 1px solid #444; padding: 20px 0; text-align: center; }
+.inkday .clocks > div + div { border-left: 1px solid #444; }
+.inkday .clocks .t { font-size: 72px; line-height: 1.1; color: #fff; }
+
+.inkday .lanes-hd { display: grid; grid-template-columns: 90px 1fr 1fr; margin: 50px 0 16px; }
+.inkday .lanes-hd .lbl { color: #fff; }
+.inkday .allday { font-family: "Instrument Serif"; font-style: italic; font-size: 26px; color: #9a9a9a; letter-spacing: 0; text-transform: none; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.inkday .tl { position: relative; width: 920px; margin-top: 26px; flex: none; }
+.inkday .tl .hr { position: absolute; left: 0; font-size: 20px; color: #666; line-height: 1; }
+.inkday .tl .gl { position: absolute; left: 70px; right: 0; height: 1px; background: #161616; }
+.inkday .tl .blk { position: absolute; overflow: hidden; background: #1b1b1b; font-family: "Instrument Serif"; font-size: 34px; line-height: 1.1; padding: 10px 16px; color: #fff; }
+.inkday .tl .blk span { display: block; font-family: Inter; font-size: 17px; letter-spacing: .18em; text-transform: uppercase; color: #8a8a8a; margin-bottom: 4px; }
+.inkday .tl .blk.compact { white-space: nowrap; text-overflow: ellipsis; padding-top: 12px; }
+.inkday .tl .blk.compact span { display: inline; margin-right: 14px; }
+.inkday .tl .now { position: absolute; left: 70px; right: 0; height: 2px; background: #fff; }
+.inkday .tl .now::before { content: ""; position: absolute; left: -7px; top: -6px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+
+.inkday .wx { margin-top: 40px; position: relative; width: 920px; }
+.inkday .wx svg.chart { width: 100%; overflow: visible; display: block; }
+.inkday .wx .days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 22px; color: #999; }
+.inkday .wx .pending { font-family: "Instrument Serif"; font-style: italic; color: #555; font-size: 28px; text-align: center; padding: 60px 0; }
+
+.inkday .q { margin-top: auto; padding-top: 30px; font-family: "Instrument Serif"; font-style: italic; font-size: 34px; line-height: 1.2; color: #ddd; text-align: center; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+.inkday .values { display: flex; justify-content: center; align-items: center; gap: 22px; padding-bottom: 22px; margin-bottom: 26px; border-bottom: 1px solid #333; font-family: "Instrument Serif"; font-style: italic; font-size: 40px; color: #e8e8e8; }
+.inkday .values i { font-style: normal; color: #555; font-size: 30px; }
+.inkday .wx svg.chart, .inkday .wx .days { position: relative; }
+.inkday .wx .days .today { color: #fff; position: relative; }
+
+.inkday .wx .days .tlab { border-bottom: 1px solid #fff; padding-bottom: 4px; }
+
+/* rest-of-day timeline: now marker, axis breaks, lane status */
+.inkday .tl .hr.nowlab { color: #fff; font-size: 16px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+.inkday .tl .brk { position: absolute; left: 70px; right: 0; display: flex; align-items: center; }
+.inkday .tl .brk i { flex: 1; border-top: 1px dashed #3d3d3d; }
+.inkday .tl .brk span { margin: 0 26px; font-family: "Instrument Serif"; font-style: italic; font-size: 28px; line-height: 1; color: #8f8f8f; }
+.inkday .tl .blk.on { background: #272727; }
+.inkday .tl .blk.on span { color: #c9c9c9; }
+.inkday .status { font-family: "Instrument Serif"; font-style: italic; font-size: 30px; line-height: 1.2; color: #c4c4c4; margin-top: 10px; }
+.inkday .status.dim { color: #5f5f5f; }
+.inkday .tl .blk.narrow { white-space: nowrap; text-overflow: ellipsis; }
+
+/* now playing: a still life along the bottom. A 3D-rendered turntable with the album art spinning as its label,
+   and the album cover standing beside it, leaning back. The song is one line underneath. */
+.inkday .np { margin-top: auto; padding-top: 30px; flex: none; }
+.inkday .np + .q { display: none; }
+.inkday .np .stage { position: relative; width: 770px; height: 268px; margin: 0 auto; }
+.inkday .tt { position: absolute; left: 0; bottom: 0; width: 430px; height: 181px; }
+.inkday .tt .under, .inkday .tt .over { position: absolute; left: -20px; top: -29px; width: 470px; height: 235px; display: block; }
+.inkday .tt .label { position: absolute; left: 80.36px; top: -40.24px; width: 208px; height: 208px; transform: matrix(0.8348, 0.0000, -0.0196, 0.2172, 0, 0); }
+.inkday .tt .label::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,.2) 0%, rgba(255,255,255,0) 38%, rgba(0,0,0,.22) 100%); }
+.inkday .tt .spin { width: 208px; height: 208px; border-radius: 50%; display: block; animation: inkday-spin 4s linear infinite; will-change: transform; }
+.inkday .tt .spin.blank { background: #8a8a8a; }
+.inkday .np .sleeve { position: absolute; left: 470px; bottom: 0; width: 300px; height: 300px; background: #151515; transform: perspective(900px) rotateX(16deg); transform-origin: 50% 100%; }
+.inkday .np .sleeve img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.inkday .np .sleeve::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%), linear-gradient(118deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,0) 32%); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.35); }
+/* the song, set like a liner note: left-aligned under the deck, a rule and a small label above it */
+.inkday .np .song { width: 770px; margin: 22px auto 0; border-top: 1px solid #3c3c3c; padding-top: 16px; text-align: left; }
+.inkday .np .song .kicker { display: block; font-family: Inter; font-weight: 500; font-size: 17px; line-height: 1.2; letter-spacing: .3em; text-transform: uppercase; color: #8d8d8d; margin-bottom: 8px; }
+.inkday .np .song .line { display: flex; align-items: baseline; gap: 18px; white-space: nowrap; height: 62px; }
+.inkday .np .song .title { font-size: 56px; line-height: 62px; color: #fff; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.inkday .np .song .artist { font-family: "Instrument Serif"; font-style: italic; font-size: 36px; line-height: 62px; color: #a8a8a8; flex: 0 6 auto; min-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+@keyframes inkday-spin { to { transform: rotate(360deg); } }
+
+/* forecast for several cities: legend, one line per city, then a row of numbers per city */
+.inkday .wx .legend { display: flex; justify-content: center; gap: 46px; margin-bottom: 6px; font-size: 18px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: #9a9a9a; }
+.inkday .wx .legend span { display: flex; align-items: center; gap: 12px; }
+.inkday .wx .key { width: 20px; height: 20px; overflow: visible; flex: none; }
+.inkday .wx .days { margin-top: 4px; }
+.inkday .wx .row { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 12px; }
+.inkday .wx .row .abbr { position: absolute; right: 100%; margin-right: 8px; top: 50%; transform: translateY(-50%); font-size: 17px; font-weight: 500; letter-spacing: .12em; line-height: 1; color: #9a9a9a; }
+.inkday .wx .cell { display: flex; align-items: center; justify-content: center; gap: 7px; color: #b4b4b4; }
+.inkday .wx .cell svg { width: 24px; height: 24px; flex: none; opacity: .5; }
+.inkday .wx .cell b { font-family: "Instrument Serif"; font-weight: 400; font-size: 32px; line-height: 1; }
+.inkday .wx .cell i { font-style: normal; font-size: 19px; color: #6f6f6f; }
+.inkday .wx .cell.today { color: #fff; }
+.inkday .wx .cell.today svg { opacity: 1; }
+.inkday .wx .cell.today i { color: #9a9a9a; }
+/* the value of the day glows; the others step back */
+.inkday .values span { color: #7c7c7c; }
+.inkday .values .focus { color: #fff; text-shadow: 0 0 26px rgba(255,255,255,.65), 0 0 8px rgba(255,255,255,.5); }
+
+/* ---------- evening screen (windDown.start until windDown.end): warm and dim, so the mirror stops lighting up the room ---------- */
+.inkday.night { --n1: #d9cdb8; --n2: #8f8676; --n3: #3a352d; color: var(--n1); }
+.inkday.night .lbl { color: var(--n2); }
+.inkday.night .values { border-bottom-color: var(--n3); }
+.inkday.night .values span { color: #575146; }
+.inkday.night .values i { color: #3d382f; }
+.inkday.night .values .focus { color: var(--n1); text-shadow: 0 0 22px rgba(217,205,184,.4); }
+.inkday.night .n-date { text-align: center; }
+.inkday.night .n-time { text-align: center; font-size: 150px; line-height: 1; margin-top: 10px; color: var(--n1); }
+.inkday.night .n-time span { font-family: Inter; font-size: 28px; font-weight: 500; letter-spacing: .2em; color: var(--n2); margin-left: 14px; }
+.inkday.night .n-head { text-align: center; font-style: italic; font-size: 104px; line-height: 1.05; color: var(--n1); margin-top: 100px; }
+.inkday.night .n-gap { flex: 1; }
+.inkday.night .tl { margin: 70px 0 0; }
+.inkday.night .tl .hr { color: #6d6557; }
+.inkday.night .tl .hr.nowlab { color: var(--n1); }
+.inkday.night .tl .gl { background: #17150f; }
+.inkday.night .tl .now, .inkday.night .tl .now::before { background: var(--n1); }
+.inkday.night .tl .blk { background: #1c1913; color: var(--n1); left: 90px; width: 830px; }
+.inkday.night .tl .blk span { color: var(--n2); }
+.inkday.night .tl .blk em { font-style: italic; color: var(--n2); margin-left: 16px; font-size: 28px; }
+.inkday.night .tl .blk.tomorrow { background: none; border: 1px solid var(--n3); }
+.inkday.night .tl .brk i { border-top-color: var(--n3); }
+.inkday.night .tl .brk span { color: var(--n2); }
+.inkday.night .np { margin-top: 0; }
+.inkday.night .np .song { border-top-color: var(--n3); }
+.inkday.night .n-foot { display: flex; justify-content: center; align-items: baseline; gap: 16px; white-space: nowrap; font-family: "Instrument Serif"; font-size: 34px; color: var(--n2); border-top: 1px solid var(--n3); padding-top: 28px; margin-top: 30px; }
+.inkday.night .n-foot .lbl { font-size: 18px; margin-right: 6px; }
+.inkday.night .n-foot b { font-weight: 400; color: var(--n1); }
+.inkday.night .n-foot i { font-style: normal; color: #4a443a; }
+
+/* Night shift: a warm multiply layer over the whole screen cuts blue light (toggled from getDom) */
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 2147483647;
+  background: rgb(255, 160, 70); mix-blend-mode: multiply; opacity: 0; transition: opacity 120s linear; }
+body.nightshift::after { opacity: 1; }
