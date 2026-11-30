@@ -1,5 +1,7 @@
 # InkDay Mirror
 
+Built on the shoulders of [zarif98/lululemon-mirror-project](https://github.com/zarif98/lululemon-mirror-project) and [olm3ca/mirror](https://github.com/olm3ca/mirror). Thank you to their authors (see [Credits](#credits-and-licenses)).
+
 A discontinued Lululemon Studio Mirror (Mirror "Model One") turned into a portrait smart display. The original computer comes out, a universal LCD controller board drives the 40" panel over HDMI, and a Raspberry Pi 4 runs [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror) with a custom full-screen module, **MMM-InkDay**.
 
 What the screen shows, top to bottom (1080x1920, white ink on black):
@@ -385,4 +387,14 @@ docs/                        screenshots
 - Code: MIT, see [LICENSE](LICENSE).
 - Fonts: Inter and Instrument Serif, SIL Open Font License 1.1, see [modules/MMM-InkDay/fonts/README.md](modules/MMM-InkDay/fonts/README.md).
 - [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror) (MIT), [Open-Meteo](https://open-meteo.com/) forecasts, [ZenQuotes](https://zenquotes.io/) quotes, the Spotify Web API.
-- Hardware groundwork by the community builds linked under [Reference builds and threads](#reference-builds-and-threads).
+
+### Thank you
+
+This build stands on the work of people who figured out the Lululemon Mirror first and shared it openly:
+
+- **[@zarif98](https://github.com/zarif98)** for [lululemon-mirror-project](https://github.com/zarif98/lululemon-mirror-project). It was the reference build for this project, and its documentation of the panel, power supply and MagicMirror² setup made this conversion possible.
+- **[@olm3ca](https://github.com/olm3ca)** and everyone who contributed to [olm3ca/mirror](https://github.com/olm3ca/mirror), the community guide to the panel, controller boards and power supply pinouts.
+- The creator of the "jailbreaking the lululemon mirror" [video walkthrough](https://www.youtube.com/watch?v=_0gtiMi5AzI).
+- The [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror) maintainers and contributors.
+
+If this repo helps you, please star theirs too.
